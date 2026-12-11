@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a111f">
+<title>Quit the scroll</title>
+<style>
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/barlow-condensed-latin-ext-700-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:800;font-display:swap;src:url("fonts/barlow-condensed-latin-800-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:800;font-display:swap;src:url("fonts/barlow-condensed-latin-ext-800-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/inter-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/inter-latin-ext-400-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/inter-latin-500-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/inter-latin-ext-500-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/inter-latin-600-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/inter-latin-ext-600-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);-webkit-text-size-adjust:100%}
+body{margin:0}
+/* Layout: one phone-width column. A loud sign-style message block on top, a big streak counter under it, then a coral panic button. Calm cool greys everywhere else. */
+:root {
+  --bg: #eef1f6;
+  --surface: #ffffff;
+  --fg: #0e1a2e;
+  --muted: #55627a;
+  --line: #d3dae6;
+  --accent: #1f4fff;
+  --accent-fg: #ffffff;
+  --alert: #c8321d;
+  --alert-fg: #ffffff;
+  --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a111f; --surface: #121b2e; --fg: #edf1f9; --muted: #98a5bd; --line: #26324a;
+    --accent: #7ba3ff; --accent-fg: #0a111f; --alert: #ff7a63; --alert-fg: #1b0a06;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a111f; --surface: #121b2e; --fg: #edf1f9; --muted: #98a5bd; --line: #26324a;
+  --accent: #7ba3ff; --accent-fg: #0a111f; --alert: #ff7a63; --alert-fg: #1b0a06;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--body); font-size: 16px; line-height: 1.45;
+}
+.wrap {
+  max-width: 34rem; margin: 0 auto;
+  padding-block: 1rem 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 1rem;
+}
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { font-family: var(--display); font-weight: 800; font-size: 1.5rem; letter-spacing: .08em; }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
+.lang button { border: 0; background: transparent; padding: .4rem .85rem; font-size: .8rem; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
+.lang button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+
+.hero {
+  background: var(--accent); color: var(--accent-fg);
+  border-radius: 6px; padding: 1.5rem 1.25rem 1rem;
+  min-height: 15rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;
+  cursor: pointer; user-select: none; -webkit-user-select: none;
+}
+.hero .tag { margin: 0; font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.hero h1 {
+  margin: 0; font-family: var(--display); font-weight: 800; text-wrap: balance;
+  font-size: clamp(2.7rem, 14vw, 4.6rem); line-height: .95; letter-spacing: .01em;
+  transition: opacity .22s ease, transform .22s ease; overflow-wrap: anywhere;
+}
+.hero h1.long { font-size: clamp(1.9rem, 9vw, 2.8rem); line-height: 1.02; }
+.hero h1.out { opacity: 0; transform: translateY(8px); }
+.hero .next {
+  align-self: flex-end; border: 1px solid currentColor; background: transparent; color: inherit;
+  border-radius: 999px; padding: .35rem .9rem; font-size: .8rem; font-weight: 600; letter-spacing: .06em; opacity: .85;
+}
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.25rem; }
+.label { margin: 0; font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.streak { display: flex; flex-direction: column; gap: .75rem; }
+.days { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+.days b { font-family: var(--display); font-weight: 800; font-size: clamp(5rem, 30vw, 8rem); line-height: .85; font-variant-numeric: tabular-nums; }
+.days span { font-family: var(--display); font-weight: 700; font-size: 1.8rem; letter-spacing: .06em; text-transform: uppercase; }
+.clock { margin: 0; font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.bar { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 999px; transition: width .6s ease; }
+.goal { margin: 0; font-size: .9rem; color: var(--muted); }
+.row { display: flex; gap: .6rem; flex-wrap: wrap; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: .6rem 1.1rem; font-weight: 600; font-size: .9rem; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.btn.danger { background: var(--alert); border-color: var(--alert); color: var(--alert-fg); }
+.confirm { border-top: 1px solid var(--line); padding-top: .9rem; display: flex; flex-direction: column; gap: .6rem; }
+.confirm h2 { margin: 0; font-size: 1rem; }
+.confirm p { margin: 0; color: var(--muted); font-size: .92rem; }
+
+.panic {
+  width: 100%; border: 0; border-radius: 6px; background: var(--alert); color: var(--alert-fg);
+  font-family: var(--display); font-weight: 800; font-size: 1.7rem; letter-spacing: .05em; text-transform: uppercase;
+  padding: 1.1rem 1rem; line-height: 1.05;
+}
+.panic:active { transform: scale(.99); }
+
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: .9rem .75rem; min-width: 0; }
+.stat b { display: block; font-family: var(--display); font-weight: 800; font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.stat span { display: block; margin-top: .4rem; font-size: .72rem; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+
+.reasons h2, .settings h2 { margin: 0 0 .25rem; font-family: var(--display); font-weight: 800; font-size: 1.5rem; letter-spacing: .04em; text-transform: uppercase; }
+.hint { margin: 0 0 .9rem; color: var(--muted); font-size: .9rem; }
+.add { display: flex; gap: .5rem; }
+.add input, .field input {
+  flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: .65rem .75rem;
+}
+ul.list { list-style: none; margin: .9rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
+ul.list li { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; padding: .7rem .8rem; background: var(--bg); border-radius: 6px; }
+ul.list li span { min-width: 0; overflow-wrap: anywhere; }
+ul.list li button { border: 0; background: transparent; color: var(--muted); font-size: 1.2rem; line-height: 1; padding: .1rem .35rem; }
+.empty { margin: .9rem 0 0; color: var(--muted); font-size: .9rem; }
+.field { display: flex; flex-direction: column; gap: .35rem; margin-top: .9rem; }
+.field label { font-size: .85rem; color: var(--muted); }
+.field input { flex: none; width: 100%; max-width: 16rem; }
+
+#panicView {
+  position: fixed; inset: 0; z-index: 50; background: var(--bg); color: var(--fg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem; text-align: center; overflow-y: auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 1.5rem) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 1.5rem) max(16px, env(safe-area-inset-left, 0px));
+}
+#panicView h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(2.2rem, 11vw, 3.4rem); line-height: .98; text-transform: uppercase; text-wrap: balance; }
+.orbwrap { width: min(62vw, 15rem); aspect-ratio: 1; display: grid; place-items: center; }
+.orb { width: 100%; height: 100%; border-radius: 50%; background: var(--accent); transform: scale(.6); }
+.orb.run { animation: breathe 14s ease-in-out infinite; }
+@keyframes breathe { 0% { transform: scale(.6); } 28% { transform: scale(1); } 57% { transform: scale(1); } 100% { transform: scale(.6); } }
+.phase { margin: 0; font-size: 1.15rem; font-weight: 600; letter-spacing: .06em; min-height: 1.6em; }
+.count { margin: 0; font-family: var(--display); font-weight: 800; font-size: 3.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.pmsg { margin: 0; max-width: 24rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  .orb.run { animation: none; transform: scale(.85); }
+  .hero h1, .bar i { transition: none; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <div class="brand" data-i18n="brand">QUIT</div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="langEn" aria-pressed="true">EN</button>
+      <button type="button" id="langTr" aria-pressed="false">TR</button>
+    </div>
+  </div>
+
+  <section class="hero" id="hero" aria-label="Motivation">
+    <p class="tag" id="tag"></p>
+    <h1 id="msg" aria-live="polite"></h1>
+    <button type="button" class="next" id="nextBtn" data-i18n="next">Next</button>
+  </section>
+
+  <section class="card streak" aria-label="Streak">
+    <p class="label" data-i18n="streakLabel">Time free of social media</p>
+    <div class="days"><b id="daysNum">0</b><span id="daysWord">days</span></div>
+    <p class="clock" id="clock">00:00:00</p>
+    <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+    <p class="goal" id="goal"></p>
+    <div class="row" id="streakBtns">
+      <button type="button" class="btn primary" id="startBtn" data-i18n="start">Start my streak</button>
+      <button type="button" class="btn" id="slipBtn" data-i18n="slip" hidden>I slipped</button>
+    </div>
+    <div class="confirm" id="confirm" hidden>
+      <h2 data-i18n="confirmTitle">Reset your streak?</h2>
+      <p data-i18n="confirmBody">Your best streak is kept. A slip is not the end. Begin again.</p>
+      <div class="row">
+        <button type="button" class="btn danger" id="resetBtn" data-i18n="reset">Reset</button>
+        <button type="button" class="btn" id="cancelBtn" data-i18n="cancel">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <button type="button" class="panic" id="panicBtn" data-i18n="panic">I want to scroll right now</button>
+
+  <section class="stats" aria-label="Stats">
+    <div class="stat"><b id="statHours">0</b><span data-i18n="statHours">Hours saved</span></div>
+    <div class="stat"><b id="statUrges">0</b><span data-i18n="statUrges">Urges beaten</span></div>
+    <div class="stat"><b id="statBest">0</b><span data-i18n="statBest">Best streak</span></div>
+  </section>
+
+  <section class="card reasons">
+    <h2 data-i18n="reasonsTitle">My reasons</h2>
+    <p class="hint" data-i18n="reasonsHint">Write why you are quitting. They come back to you on the big screen.</p>
+    <form class="add" id="reasonForm">
+      <input id="reasonInput" type="text" maxlength="140" autocomplete="off" data-i18n-ph="reasonPh" aria-label="Reason" placeholder="Because I want to…">
+      <button type="submit" class="btn primary" data-i18n="add">Add</button>
+    </form>
+    <ul class="list" id="reasonList"></ul>
+    <p class="empty" id="reasonEmpty" data-i18n="emptyReasons">No reasons yet. Add the first one.</p>
+  </section>
+
+  <section class="card settings">
+    <h2 data-i18n="settingsTitle">Settings</h2>
+    <div class="field">
+      <label for="hoursInput" data-i18n="hoursLabel">Hours a day I used to spend</label>
+      <input id="hoursInput" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="3">
+    </div>
+    <div class="field" id="startField" hidden>
+      <label for="startInput" data-i18n="startLabel">Streak started</label>
+      <input id="startInput" type="datetime-local">
+    </div>
+  </section>
+</main>
+
+<div id="panicView" role="dialog" aria-modal="true" aria-labelledby="pTitle" hidden>
+  <h2 id="pTitle"></h2>
+  <div class="orbwrap"><div class="orb" id="orb"></div></div>
+  <p class="phase" id="phase" aria-live="off"></p>
+  <p class="count" id="count">5:00</p>
+  <p class="pmsg" id="pmsg"></p>
+  <div class="row" style="justify-content:center">
+    <button type="button" class="btn primary" id="gotIt" data-i18n="gotIt">I got through it</button>
+    <button type="button" class="btn" id="closeP" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  var T = {
+    en: {
+      brand: "QUIT", next: "Next", streakLabel: "Time free of social media", start: "Start my streak", slip: "I slipped",
+      confirmTitle: "Reset your streak?", confirmBody: "Your best streak is kept. A slip is not the end. Begin again.",
+      reset: "Reset", cancel: "Cancel", panic: "I want to scroll right now",
+      statHours: "Hours saved", statUrges: "Urges beaten", statBest: "Best streak",
+      reasonsTitle: "My reasons", reasonsHint: "Write why you are quitting. They come back to you on the big screen.",
+      reasonPh: "Because I want to…", add: "Add", remove: "Remove", emptyReasons: "No reasons yet. Add the first one.",
+      settingsTitle: "Settings", hoursLabel: "Hours a day I used to spend", startLabel: "Streak started",
+      goalNext: "Next goal: {n} days", goalMax: "A full year. Nothing left to prove.", goalIdle: "Press start when you put the phone down.",
+      day: "day", days: "days", yourReason: "Your reason", keepGoing: "Keep going",
+      pTitle: "This urge will pass.", pDone: "You made it through. That counts.", gotIt: "I got through it", close: "Close",
+      inhale: "Breathe in", hold: "Hold", exhale: "Breathe out", pHint: "Stay for the full five minutes. Urges peak and fall.",
+      d: "d", h: "h", m: "m"
+    },
+    tr: {
+      brand: "BIRAK", next: "Sonraki", streakLabel: "Sosyal medyasız geçen süre", start: "Serimi başlat", slip: "Kaydım",
+      confirmTitle: "Serin sıfırlansın mı?", confirmBody: "En iyi serin saklanır. Bir kayma son değildir. Yeniden başla.",
+      reset: "Sıfırla", cancel: "Vazgeç", panic: "Şu an kaydırmak istiyorum",
+      statHours: "Kazanılan saat", statUrges: "Yenilen istek", statBest: "En iyi seri",
+      reasonsTitle: "Sebeplerim", reasonsHint: "Neden bıraktığını yaz. Büyük ekranda sana geri gelir.",
+      reasonPh: "Çünkü ben…", add: "Ekle", remove: "Sil", emptyReasons: "Henüz sebep yok. İlkini ekle.",
+      settingsTitle: "Ayarlar", hoursLabel: "Eskiden günde harcadığım saat", startLabel: "Seri başlangıcı",
+      goalNext: "Sıradaki hedef: {n} gün", goalMax: "Tam bir yıl. Kanıtlayacak bir şey kalmadı.", goalIdle: "Telefonu bıraktığında başlat'a bas.",
+      day: "gün", days: "gün", yourReason: "Senin sebebin", keepGoing: "Devam et",
+      pTitle: "Bu istek geçecek.", pDone: "Başardın. Bu sayılır.", gotIt: "Atlattım", close: "Kapat",
+      inhale: "Nefes al", hold: "Tut", exhale: "Nefes ver", pHint: "Beş dakikanın tamamını bekle. İstek yükselir, sonra düşer.",
+      d: "g", h: "sa", m: "dk"
+    }
+  };
+
+  var MSG = {
+    en: [
+      "QUIT. YOU CAN.", "THE URGE PASSES. YOU STAY.", "PUT THE PHONE DOWN.", "YOUR TIME IS YOURS.",
+      "ONE URGE. ONE BREATH. ONE WIN.", "YOU ARE NOT MISSING ANYTHING.", "BE HERE. NOW.",
+      "EVERY MINUTE OFFLINE COUNTS.", "BORED IS OKAY. STAY BORED.", "FUTURE YOU IS WATCHING.",
+      "YOU DECIDE. NOT THE FEED.", "LOOK UP."
+    ],
+    tr: [
+      "BIRAK. YAPABİLİRSİN.", "İSTEK GEÇER. SEN KALIRSIN.", "TELEFONU BIRAK.", "ZAMAN SENİN.",
+      "BİR İSTEK. BİR NEFES. BİR ZAFER.", "HİÇBİR ŞEYİ KAÇIRMIYORSUN.", "ŞİMDİ BURADA OL.",
+      "ÇEVRİMDIŞI HER DAKİKA SAYILIR.", "SIKILMAK SORUN DEĞİL.", "GELECEKTEKİ SEN İZLİYOR.",
+      "KARAR SENİN. AKIŞIN DEĞİL.", "BAŞINI KALDIR."
+    ]
+  };
+  var MILESTONES = [1, 3, 7, 14, 30, 60, 90, 180, 365];
+  var DAY = 86400000, HOUR = 3600000, MIN = 60000;
+
+  var DEFAULT = { start: null, best: 0, urges: 0, hours: 3, lang: "en", reasons: [] };
+  var S = clone(DEFAULT);
+  var dirty = false, ref = null, writing = Promise.resolve(), saveTimer = null;
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function norm(o) {
+    var s = clone(DEFAULT);
+    if (!o || typeof o !== "object") return s;
+    if (typeof o.start === "number") s.start = o.start;
+    if (typeof o.best === "number") s.best = o.best;
+    if (typeof o.urges === "number") s.urges = o.urges;
+    if (typeof o.hours === "number") s.hours = o.hours;
+    if (o.lang === "tr" || o.lang === "en") s.lang = o.lang;
+    if (Array.isArray(o.reasons)) s.reasons = o.reasons.filter(function (r) { return typeof r === "string"; }).slice(0, 12);
+    return s;
+  }
+  function t(k, v) {
+    var s = (T[S.lang] || T.en)[k];
+    if (s === undefined) s = T.en[k] || k;
+    if (v) Object.keys(v).forEach(function (x) { s = s.replace("{" + x + "}", v[x]); });
+    return s;
+  }
+  function upper(s) { return s.toLocaleUpperCase(S.lang === "tr" ? "tr-TR" : "en-US"); }
+
+  // ---- storage: private db document when available, local copy always
+  try { var raw = localStorage.getItem("quit-the-scroll"); if (raw) S = norm(JSON.parse(raw)); } catch (e) {}
+
+  function persistLocal() { try { localStorage.setItem("quit-the-scroll", JSON.stringify(S)); } catch (e) {} }
+  function save() {
+    dirty = true; persistLocal();
+    if (!ref) return;
+    var snap = clone(S);
+    writing = writing.then(function () { return ref.set(snap); }).catch(function () {});
+  }
+  function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(save, 600); }
+
+  // ---- i18n
+  function applyI18n() {
+    document.documentElement.lang = S.lang;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function (el) { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
+    $("langEn").setAttribute("aria-pressed", S.lang === "en");
+    $("langTr").setAttribute("aria-pressed", S.lang === "tr");
+  }
+
+  // ---- messages
+  var pool = [], idx = -1, rot = null;
+  function buildPool() {
+    pool = [];
+    var base = MSG[S.lang], k = 0;
+    base.forEach(function (m, i) {
+      pool.push({ text: m });
+      if ((i + 1) % 3 === 0 && S.reasons.length) { pool.push({ text: S.reasons[k % S.reasons.length], reason: true }); k++; }
+    });
+    if (S.reasons.length && base.length % 3 !== 0) pool.push({ text: S.reasons[k % S.reasons.length], reason: true });
+  }
+  function paint(item, instant) {
+    var h = $("msg"), txt = upper(item.text);
+    function set() {
+      h.textContent = txt;
+      h.classList.toggle("long", txt.length > 34);
+      $("tag").textContent = item.reason ? t("yourReason") : t("keepGoing");
+      h.classList.remove("out");
+    }
+    if (instant) { set(); return; }
+    h.classList.add("out");
+    setTimeout(set, 220);
+  }
+  function showNext(instant) {
+    if (!pool.length) buildPool();
+    idx = (idx + 1) % pool.length;
+    paint(pool[idx], instant);
+  }
+  function restartRotation() {
+    clearInterval(rot);
+    buildPool(); idx = -1; showNext(true);
+    rot = setInterval(function () { if (!document.hidden) showNext(false); }, 6500);
+  }
+
+  // ---- formatting
+  function fmtDur(ms) {
+    var d = Math.floor(ms / DAY), h = Math.floor((ms % DAY) / HOUR), m = Math.floor((ms % HOUR) / MIN);
+    if (d > 0) return d + t("d") + " " + h + t("h");
+    return h + t("h") + " " + m + t("m");
+  }
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function toLocalInput(ms) { var d = new Date(ms - new Date(ms).getTimezoneOffset() * MIN); return d.toISOString().slice(0, 16); }
+
+  // ---- render
+  function tick() {
+    var ms = S.start ? Math.max(0, Date.now() - S.start) : 0;
+    var days = Math.floor(ms / DAY);
+    $("daysNum").textContent = days;
+    $("daysWord").textContent = days === 1 ? t("day") : t("days");
+    $("clock").textContent = pad(Math.floor((ms % DAY) / HOUR)) + ":" + pad(Math.floor((ms % HOUR) / MIN)) + ":" + pad(Math.floor((ms % MIN) / 1000));
+    var next = null, prev = 0, i;
+    for (i = 0; i < MILESTONES.length; i++) { if (MILESTONES[i] * DAY > ms) { next = MILESTONES[i]; break; } prev = MILESTONES[i]; }
+    var pct = 0;
+    if (!S.start) $("goal").textContent = t("goalIdle");
+    else if (next === null) { pct = 100; $("goal").textContent = t("goalMax"); }
+    else { pct = Math.min(100, ((ms / DAY - prev) / (next - prev)) * 100); $("goal").textContent = t("goalNext", { n: next }); }
+    $("barFill").style.width = pct + "%";
+    var saved = (ms / DAY) * (S.hours || 0);
+    $("statHours").textContent = saved < 10 ? saved.toFixed(1) : Math.round(saved);
+    $("statUrges").textContent = S.urges;
+    $("statBest").textContent = fmtDur(Math.max(S.best, ms));
+  }
+  function renderReasons() {
+    var ul = $("reasonList");
+    ul.textContent = "";
+    S.reasons.forEach(function (r, i) {
+      var li = document.createElement("li"), sp = document.createElement("span"), b = document.createElement("button");
+      sp.textContent = r;
+      b.type = "button"; b.textContent = "×"; b.setAttribute("aria-label", t("remove") + ": " + r);
+      b.addEventListener("click", function () { S.reasons.splice(i, 1); save(); renderReasons(); buildPool(); });
+      li.appendChild(sp); li.appendChild(b); ul.appendChild(li);
+    });
+    $("reasonEmpty").hidden = S.reasons.length > 0;
+  }
+  function renderControls() {
+    var on = !!S.start;
+    $("startBtn").hidden = on;
+    $("slipBtn").hidden = !on;
+    $("startField").hidden = !on;
+    if (!on) $("confirm").hidden = true;
+    if (on) { $("startInput").value = toLocalInput(S.start); $("startInput").max = toLocalInput(Date.now()); }
+    $("hoursInput").value = S.hours;
+  }
+  function renderAll() { applyI18n(); renderReasons(); renderControls(); tick(); }
+
+  // ---- events
+  $("hero").addEventListener("click", function () { showNext(false); restartTimerOnly(); });
+  function restartTimerOnly() {
+    clearInterval(rot);
+    rot = setInterval(function () { if (!document.hidden) showNext(false); }, 6500);
+  }
+  $("langEn").addEventListener("click", function () { S.lang = "en"; save(); renderAll(); restartRotation(); });
+  $("langTr").addEventListener("click", function () { S.lang = "tr"; save(); renderAll(); restartRotation(); });
+
+  $("startBtn").addEventListener("click", function () { S.start = Date.now(); save(); renderControls(); tick(); });
+  $("slipBtn").addEventListener("click", function () { $("confirm").hidden = false; $("resetBtn").focus(); });
+  $("cancelBtn").addEventListener("click", function () { $("confirm").hidden = true; $("slipBtn").focus(); });
+  $("resetBtn").addEventListener("click", function () {
+    var now = Date.now();
+    S.best = Math.max(S.best, now - S.start);
+    S.start = now;
+    $("confirm").hidden = true;
+    save(); renderControls(); tick();
+  });
+  $("startInput").addEventListener("change", function () {
+    var v = $("startInput").value;
+    if (!v) return;
+    var ms = new Date(v).getTime();
+    if (isNaN(ms)) return;
+    S.start = Math.min(ms, Date.now());
+    save(); renderControls(); tick();
+  });
+  $("hoursInput").addEventListener("input", function () {
+    var v = parseFloat($("hoursInput").value);
+    if (isNaN(v)) return;
+    S.hours = Math.max(0, Math.min(24, v));
+    saveSoon(); tick();
+  });
+  $("reasonForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = $("reasonInput").value.trim();
+    if (!v || S.reasons.length >= 12) return;
+    S.reasons.push(v);
+    $("reasonInput").value = "";
+    save(); renderReasons(); buildPool();
+  });
+
+  // ---- panic mode
+  var pTimer = null, pEnd = 0, pFinished = false, lastFocus = null;
+  function openPanic() {
+    lastFocus = document.activeElement;
+    pFinished = false;
+    $("pTitle").textContent = upper(t("pTitle"));
+    $("pmsg").textContent = t("pHint");
+    $("gotIt").hidden = true;
+    pEnd = Date.now() + 5 * MIN;
+    var orb = $("orb");
+    orb.classList.remove("run"); void orb.offsetWidth; orb.classList.add("run");
+    $("panicView").hidden = false;
+    $("closeP").focus();
+    pTick();
+    clearInterval(pTimer);
+    pTimer = setInterval(pTick, 250);
+  }
+  function pTick() {
+    var left = Math.max(0, pEnd - Date.now());
+    var secs = Math.ceil(left / 1000);
+    $("count").textContent = Math.floor(secs / 60) + ":" + pad(secs % 60);
+    if (left <= 0) {
+      if (!pFinished) {
+        pFinished = true;
+        clearInterval(pTimer);
+        $("phase").textContent = "";
+        $("pTitle").textContent = upper(t("pDone"));
+        $("pmsg").textContent = "";
+        $("orb").classList.remove("run");
+        $("gotIt").hidden = false;
+        $("gotIt").focus();
+      }
+      return;
+    }
+    var pos = (300000 - left) % 14000;
+    $("phase").textContent = pos < 4000 ? t("inhale") : pos < 8000 ? t("hold") : t("exhale");
+  }
+  function closePanic() {
+    clearInterval(pTimer);
+    $("panicView").hidden = true;
+    $("orb").classList.remove("run");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $("panicBtn").addEventListener("click", openPanic);
+  $("closeP").addEventListener("click", closePanic);
+  $("gotIt").addEventListener("click", function () { S.urges += 1; save(); tick(); closePanic(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("panicView").hidden) closePanic(); });
+
+  // ---- start
+  renderAll();
+  restartRotation();
+  setInterval(tick, 1000);
+})();
+</script>
+
+</body>
+</html>

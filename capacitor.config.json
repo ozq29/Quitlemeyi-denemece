@@ -1,0 +1,6 @@
+{
+  "appId": "com.ozgur.quitthescroll",
+  "appName": "Quit the Scroll",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}
